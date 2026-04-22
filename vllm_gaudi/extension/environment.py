@@ -8,7 +8,7 @@ import os
 
 from .logger import logger
 from .config import Value, boolean, split_values_and_flags, Any, Disabled, Enabled
-from .validation import choice, regex
+from .validation import choice, pep440_version
 
 _VLLM_VALUES = {}
 
@@ -107,8 +107,7 @@ def get_environment():
         Value('build',
               _get_build,
               env_var_type=str,
-              check=regex(r'^\d+\.\d+\.\d+\.\d+$',
-                          hint='You can override detected build by specifying VLLM_BUILD env variable')),
+              check=pep440_version(hint='You can override detected build by specifying VLLM_BUILD env variable')),
         Value('engine_version', _get_vllm_engine_version, env_var_type=str),
         Value('bridge_mode', _get_pt_bridge_mode, env_var_type=str, check=choice('eager', 'lazy')),
         VllmValue('model_type', str),
